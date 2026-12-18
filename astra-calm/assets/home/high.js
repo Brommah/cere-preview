@@ -54,46 +54,4 @@ if(summon){
  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;next()}).observe(summon);
  addEventListener('scroll',next,{passive:true});addEventListener('resize',next);reduced.addEventListener('change',update);
 }
-// A second sweep of the contour lines closes the page.
-const foot=one('.network-footer');
-if(foot){
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- canvas.className='horizon';canvas.setAttribute('aria-hidden','true');foot.prepend(canvas);
- let frame=0,stamp=0,t=0,w,h,visible=false;
- function draw(){
-   const {sin,cos}=Math;
-   ctx.clearRect(0,0,w,h);
-   for(let i=0;i<58;i++){
-     const depth=i/57;
-     const crest=i===27||i===28;
-     ctx.lineWidth=crest?1.45:.86;
-     ctx.strokeStyle=crest?'rgba(181,120,255,.92)':'rgba(189,148,255,'+(.09+.26*(1-depth))+')';
-     ctx.beginPath();
-     for(let x=0;x<w+9;x+=8){
-       const u=x/w;
-       const y=h*(.34+depth*.55+.136*sin(6.5*u+t*.56+depth*4)+.109*cos(11*u-2.7*depth-t*.42)+.038*sin(18*u+t*.2+depth*4));
-       ctx.lineTo(x,y);
-     }
-     ctx.stroke();
-   }
- }
- function measure(){
-   w=canvas.clientWidth;h=canvas.clientHeight;
-   const scale=Math.min(2,devicePixelRatio);canvas.width=w*scale;canvas.height=h*scale;
-   ctx.setTransform(scale,0,0,scale,0,0);draw();
- }
- function tick(now){
-   if(now-stamp>38){t+=Math.min(now-stamp,72)/1000;stamp=now;draw()}
-   frame=requestAnimationFrame(tick);
- }
- function sync(){
-   cancelAnimationFrame(frame);
-   if(!document.hidden&&!reduced.matches&&visible)frame=requestAnimationFrame(tick);
- }
- new ResizeObserver(measure).observe(canvas);
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(foot);
- document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
- measure();
-}
-
 })();
