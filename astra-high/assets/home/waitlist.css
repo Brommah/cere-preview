@@ -1,0 +1,119 @@
+/* The shared homepage sheet supplies the header, links, fonts and controls. */
+main>section.enroll{padding:var(--header) 0 0;position:relative;isolation:isolate;min-height:min(100svh,1130px);display:flex;flex-direction:column;justify-content:center}
+.enroll .landscape{bottom:0;height:clamp(280px,44%,560px);mask-image:linear-gradient(transparent,#000 26%)}
+.enroll-grid{display:grid;grid-template-columns:1.04fr 1fr;gap:7%;align-items:center;padding:clamp(44px,6svh,104px) 0 clamp(98px,12svh,174px);flex:1}
+.intro{align-self:start;padding-top:clamp(16px,5svh,76px)}
+.intro .cluster-title{gap:16px;margin-bottom:clamp(22px,3.8svh,42px)}
+.intro .cluster-title img{display:block;width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 5px 6px #0001)}
+.intro .cluster-title strong{display:block;font-size:26px;font-weight:550;letter-spacing:-.04em;line-height:1.1}
+.intro .cluster-title .state{display:flex;color:#514f48;margin-top:5px;font-size:14px}
+.intro h1{font-size:clamp(44px,min(5.3vw,8.5svh),92px);max-width:14ch;line-height:1.01;text-wrap:balance}
+.intro h1 span{display:inline;white-space:normal}
+.intro h1 .fill{border-color:var(--violet);white-space:nowrap}
+.intro .lede{max-width:28em;margin-top:24px;color:#444440;font-size:clamp(17px,1.32vw,20px)}
+.why-link{min-height:0;font-size:16px;margin-top:22px;border-bottom:1px solid currentColor;padding-block:4px;gap:7px;line-height:1.3}
+.why-link .icon{width:16px}
+.background-control{height:0}
+.panel{width:100%;max-width:558px;justify-self:end;position:relative;background:#161715;color:var(--paper);border-radius:16px;padding:clamp(28px,3.15vw,54px);box-shadow:0 12px 30px #1a0e2712,0 30px 65px #2414000d;display:grid;align-items:center}
+.lp-form{min-width:0}
+.lp-form h2{font-size:clamp(34px,3.1vw,54px);line-height:1.06;font-weight:510}
+.lp-form h2+p{font-size:16px;color:#c4c4bf;margin:12px 0 clamp(24px,3.5svh,40px);line-height:1.45}
+.lp-form label{display:block;font-size:15px;font-weight:520;letter-spacing:-.01em;line-height:1.3;margin-bottom:20px}
+.lp-form label span{color:#aeafa9;float:right;font-weight:420;font-size:14px}
+.lp-form input{display:block;width:100%;border:1px solid #ffffff3d;border-radius:7px;background:#232421;color:var(--paper);font:440 16px/1.4 Instrument,Arial,sans-serif;letter-spacing:-.01em;padding:13px 15px;margin-top:8px;transition:background .18s,border-color .18s;outline:none}
+.lp-form input::placeholder{color:#aaa9a1}
+.lp-form input:hover{border-color:#ffffff75}
+.lp-form input:focus{border-color:#9b4ff2;box-shadow:0 0 0 2px #882def42;background:#292a27}
+.lp-form input[aria-invalid=true]{border-color:#aa6af4}
+.lp-form .hp{display:none}
+.lp-form .choices{border:0;padding:0;margin:0 0 20px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lp-form legend{width:100%;padding:0;margin-bottom:8px;font-size:15px;font-weight:520;letter-spacing:-.01em;line-height:1.3}
+.lp-form legend span{color:#aeafa9;float:right;font-weight:420;font-size:14px}
+.lp-form .choices label{display:flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:8px 12px;border:1px solid #ffffff3d;border-radius:7px;background:#232421;font-weight:440;cursor:pointer}
+.lp-form .choices label:hover{border-color:#ffffff75}
+.lp-form .choices label:has(:checked){border-color:#9b4ff2;background:#292a27}
+.lp-form .choices label:has(:focus-visible){box-shadow:0 0 0 2px #9b4ff2}
+.lp-form .choices [type=radio]{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:#9b4ff2;box-shadow:none}
+.lp-form .choices #other{grid-column:1/-1;margin:0}
+.lp-form .choices #other[hidden]{display:none}
+@media(max-width:480px){.lp-form .choices{grid-template-columns:1fr}}
+.lp-form .err{font-size:15px;color:#c498f7;line-height:1.4;margin-bottom:16px}
+.lp-form .err:empty{display:none}
+.lp-form button{width:100%;gap:16px;margin-top:7px;font-size:17px}
+.lp-form button:disabled{opacity:.7;cursor:progress}
+.lp-form .small{color:#b4b4ac;font-size:13px;margin:14px auto 0;text-align:center}
+.panel:has(#lpdone:not([hidden])){min-height:440px}
+#lpdone:before{content:"";display:block;width:50px;height:50px;border-radius:50%;margin-bottom:26px;background:var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23141412' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E") center/28px no-repeat}
+#lpdone p{margin-bottom:0}
+@media(min-width:761px) and (max-height:820px){
+ .enroll-grid{padding-block:32px 78px}.intro{padding-top:16px}
+ .panel{padding-block:28px}.lp-form label{margin-bottom:15px}
+ .lp-form h2+p{margin-block:9px 22px}.lp-form input{padding-block:11px}
+ .intro .cluster-title{margin-bottom:22px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .enroll-grid{gap:4%;grid-template-columns:1fr 1.08fr}
+ .intro h1{font-size:5.35vw}.intro .lede{font-size:16px}
+ .panel{padding:24px}.lp-form h2+p{font-size:15px}
+ .intro .cluster-title img{width:54px;height:54px}.intro .cluster-title strong{font-size:22px}
+}
+@media(max-width:760px){
+ .enroll-grid{display:block;padding:32px 0 82px;max-width:540px}
+ .intro{padding:0}
+ .intro .cluster-title{gap:12px;margin-bottom:20px}
+ .intro .cluster-title img{width:50px;height:50px}
+ .intro .cluster-title strong{font-size:21px}
+ .intro .cluster-title .state{font-size:13px;margin-top:3px}
+ .intro h1{font-size:clamp(36px,10.5vw,58px);max-width:16ch}
+ .intro .lede{font-size:16px;margin-top:18px;line-height:1.43}
+ .why-link{font-size:15px;margin-top:12px}
+ .panel{margin-top:28px;padding:26px clamp(19px,5.6vw,32px);border-radius:13px}
+ .lp-form h2{font-size:clamp(29px,8vw,40px)}
+ .lp-form h2+p{font-size:15px;margin-bottom:22px}
+ .lp-form label{margin-bottom:16px;font-size:14px}
+ .lp-form input{padding:12px}
+ .lp-form button{min-height:50px;font-size:16px}
+ .lp-form .small{font-size:12px}
+ .enroll .landscape{height:48%}
+}
+@media(max-width:365px){
+ .panel{padding-inline:16px}.lp-form label span{font-size:12px}.lp-form label{font-size:13px}
+}
+.intro h1:has(.fill){font-size:clamp(36px,min(4.4vw,7.2svh),76px);max-width:16ch}
+@media(max-width:760px){.intro h1:has(.fill){font-size:clamp(34px,9vw,54px)}}
+
+/* Form and confirmation. */
+.panel{background:linear-gradient(130deg,#232421,#141513 86%);border:1px solid #ffffff0f;border-radius:20px}
+.panel h2,.intro h1{letter-spacing:-.045em;font-weight:525}
+.intro h1{text-wrap:pretty;line-height:1.035;max-width:15ch}
+.enroll .intro .cluster-title{gap:16px}.intro .cluster-title .state{font-size:13px}
+.panel .lp-form input{border-radius:9px;min-height:50px;letter-spacing:-.01em;background-color:#ffffff08}
+.panel .lp-form input[aria-invalid=true]{box-shadow:0 0 0 2px #892fef19}
+.panel .lp-form .small{max-width:48ch;line-height:1.52}
+.panel .lp-form h2+p{font-size:16px;line-height:1.45;max-width:42ch}
+.lp-form label:has(>input:not([type=hidden])){position:relative}
+.lp-form label>.glyph{position:absolute;width:20px;height:20px;left:15px;bottom:15px;stroke-width:1.85;color:#b9bab3}
+.lp-form label:focus-within>.glyph{color:#b074f5}
+.lp-form label:has(>.glyph)>input{padding-left:46px}
+.lp-form button{min-height:50px;font-weight:540}
+.panel #lpdone:before{border-radius:14px}
+#lpdone:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){#lpdone:not([hidden]){animation:lift-in .24s var(--ease)}}
+@media(max-width:760px){
+ .intro h1{font-size:clamp(34px,9vw,48px)}
+ .enroll-grid{padding-top:28px}
+ .panel{border-radius:17px;padding:25px 22px}
+ .lp-form h2{font-size:30px}
+ .panel .lp-form h2+p{font-size:15px;margin-top:9px}
+}
+.panel .lp-form .choices [type=radio]{min-height:0;width:17px;height:17px;accent-color:#9c50f2}
+.panel .lp-form .choices label{font-size:14px;min-height:48px;transition:background .16s,border-color .16s;border-radius:9px}
+.panel .lp-form .choices label:has(:checked){background:#362d25;border-color:#a35df3}
+.enroll .intro .why-link{display:inline-flex;gap:8px;align-items:center;text-decoration:none;border:0;margin-top:18px}
+.enroll .intro .why-link .icon{color:#6e11d8}
+.enroll .intro h1{font-size:clamp(42px,min(5vw,7.8svh),84px);text-wrap:balance;max-width:16ch}
+@media(max-width:760px){.enroll .intro h1{font-size:clamp(34px,9vw,50px)}}
+@media not (forced-colors:active){
+ .panel .lp-form .choices [type=radio]{appearance:none;border:1.5px solid #878a82;border-radius:50%;background:transparent;transition:border-color .15s}
+ .panel .lp-form .choices [type=radio]:checked{border-color:#a15af3;background:radial-gradient(circle,#a15af3 0 4px,transparent 4.5px)}
+}
