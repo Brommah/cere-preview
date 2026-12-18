@@ -16,7 +16,7 @@ for (const name of ['utm_source','utm_medium','utm_campaign','utm_content','utm_
   const value = query.get(name);
   if (value && /^[\w:.-]{1,80}$/.test(value)) campaign.set(name,value);
 }
-if (campaign.size) document.querySelectorAll('a[href^="../"]').forEach(a=>a.search=campaign);
+if (campaign.size) document.querySelectorAll('a[href^="/"]').forEach(a=>a.search=campaign);
 
 const menu = document.getElementById('menu');
 const header = menu.closest('header');
@@ -91,8 +91,27 @@ function complete(message) {
 form.addEventListener('submit',async event=>{
   event.preventDefault();
 
-  if(!form.email.value || !form.email.checkValidity()) return invalidEmail();
-  complete('This preview did not send or save your details.');
+  const button=form.querySelector('button');
+  if (button.disabled) return;
+  if (!form.email.value || !form.email.checkValidity()) return invalidEmail();
+  error.textContent='';
+  button.disabled=true;
+  form.setAttribute('aria-busy','true');
+  try {
+    const response=await fetch('/api/waitlist',{
+      method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({...tags,email:form.email.value,handle:form.handle.value,wants:wants(),website:form.website.value,interest:node?'node':'waitlist'})
+    });
+    if (response.status===400) invalidEmail();
+    else if (response.status===503) error.textContent='We couldn’t save your details. Please try again in a minute.';
+    else if (!response.ok || !(await response.json()).ok) error.textContent='We couldn’t save your details. Please try again in a minute.';
+    else complete(node ? 'We’ll email you when provider slots open on Dragon 2.' : 'We’ll email you when you can try Dragon 2.');
+  } catch {
+    error.textContent='We couldn’t reach the waitlist. Your answers are still here. Please try again.';
+  } finally {
+    button.disabled=false;
+    form.removeAttribute('aria-busy');
+  }
 });
 done.querySelector('.retry').addEventListener('click',()=>{
   done.hidden=true;

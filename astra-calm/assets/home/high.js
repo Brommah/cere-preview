@@ -1,3 +1,4 @@
+document.querySelectorAll('[data-n],[data-index]').forEach(e=>{if(e.dataset.n)e.style.setProperty('--n',e.dataset.n);if(e.dataset.index)e.style.setProperty('--index',e.dataset.index);});
 (()=>{
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const one=q=>document.querySelector(q);

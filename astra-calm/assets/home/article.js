@@ -13,7 +13,7 @@ for (const name of ['utm_source','utm_medium','utm_campaign','utm_content','utm_
 // A reader who came from a post keeps that post's tags. Without any, the article gets the credit.
 const id = document.body.dataset.content || 'blog';
 const own = new URLSearchParams({utm_source:'blog', utm_medium:'article', utm_campaign:id, utm_content:id === 'blog' ? 'blog-index' : id + '-blog'});
-document.querySelectorAll('a[href^="../"]').forEach(a => {
+document.querySelectorAll('a[href^="/"]').forEach(a => {
   if (tags.size) a.search = tags; else if (document.body.dataset.content && a.matches('.btn')) a.search = own;
 });
 

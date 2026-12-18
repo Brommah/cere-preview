@@ -145,7 +145,7 @@ function openCluster(id) {
   find('.state',dialog).textContent = status.textContent;
   find('.active-name',dialog).textContent = find('h2',slide).textContent;
   find('.detail-art',dialog).src = pictures[id];
-  find('.summary',dialog).textContent = find('.blurb h3',slide).textContent;
+  find('.summary',dialog).textContent = find('.blurb .desc',slide).textContent;
   const facts = find('dl',dialog);
   facts.replaceChildren();
   for (const [label,value] of [['Run by',slide.dataset.runBy],['What runs there',slide.dataset.runs]]) {
@@ -192,6 +192,17 @@ find('.next-card').addEventListener('click',()=>choose(selected%3));
   const anchors=[...bar.querySelectorAll('nav a')];
   const sections=anchors.filter(a=>a.hash && a.pathname===location.pathname)
     .map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,el])=>el);
+  // Personal agents belong to Developers; the latest posts to Blog.
+  const extra={developers:'personal-agents'};
+  for(const entry of sections){const more=document.getElementById(extra[entry[1].id]);if(more)entry.push(more);}
+  const blogLink=anchors.find(a=>a.pathname==='/blog/'), latest=document.getElementById('latest');
+  if(blogLink && latest) sections.push([blogLink,latest]);
+  const dark=[...document.querySelectorAll('main > section, .network-footer')].filter(el=>{
+    const m=getComputedStyle(el).backgroundColor.match(/\d+(\.\d+)?/g);
+    if(el.classList.contains('ownership')) return true;
+    if(!m || (m[3]!==undefined && +m[3]<0.5)) return false;
+    return (0.299*m[0]+0.587*m[1]+0.114*m[2])<90;
+  });
   const marker=document.body.querySelector('main');
   if(!marker) return;
   let queued=false;
@@ -199,11 +210,14 @@ find('.next-card').addEventListener('click',()=>choose(selected%3));
     queued=false;
     bar.classList.toggle('is-scrolled',window.scrollY>5);
     const line=bar.offsetHeight+65;
-    for(const [a,section] of sections){
-      const rect=section.getBoundingClientRect();
-      if(rect.top<=line && rect.bottom>line)a.setAttribute('aria-current','location');
+    for(const [a,...els] of sections){
+      const on=els.some(section=>{const rect=section.getBoundingClientRect();return rect.top<=line && rect.bottom>line});
+      if(on)a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     }
+    // A dark header over dark sections (design review, 18 Dec).
+    const mid=bar.offsetHeight/2;
+    bar.classList.toggle('on-dark',dark.some(el=>{const r=el.getBoundingClientRect();return r.top<=mid && r.bottom>mid}));
   }
   for(const a of anchors){
     if(!a.hash && a.pathname===location.pathname) a.setAttribute('aria-current','page');
