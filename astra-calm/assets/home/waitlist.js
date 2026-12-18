@@ -88,34 +88,48 @@ function complete(message) {
   done.hidden=false;
   done.focus({preventScroll:true});
 }
+// Two steps: the email alone saves the sign-up; the optional answers come after and fill the same row.
+let saved='';
+const step=n=>{form.dataset.step=String(n);};
+const send=extra=>fetch('/api/waitlist',{
+  method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({...tags,email:saved||form.email.value,website:form.website.value,interest:node?'node':'waitlist',...extra})
+});
+const thanks=()=>node ? 'We’ll email you when provider slots open on Dragon 2.' : 'We’ll email you when you can try Dragon 2.';
 form.addEventListener('submit',async event=>{
   event.preventDefault();
-
-  const button=form.querySelector('button');
+  const two=form.dataset.step==='2';
+  const button=form.querySelector(two ? '.step-two .cta' : 'button.first');
   if (button.disabled) return;
-  if (!form.email.value || !form.email.checkValidity()) return invalidEmail();
+  if (!two && (!form.email.value || !form.email.checkValidity())) return invalidEmail();
   error.textContent='';
   button.disabled=true;
   form.setAttribute('aria-busy','true');
   try {
-    const response=await fetch('/api/waitlist',{
-      method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({...tags,email:form.email.value,handle:form.handle.value,wants:wants(),website:form.website.value,interest:node?'node':'waitlist'})
-    });
-    if (response.status===400) invalidEmail();
-    else if (response.status===503) error.textContent='We couldn’t save your details. Please try again in a minute.';
-    else if (!response.ok || !(await response.json()).ok) error.textContent='We couldn’t save your details. Please try again in a minute.';
-    else complete(node ? 'We’ll email you when provider slots open on Dragon 2.' : 'We’ll email you when you can try Dragon 2.');
+    const response=await send(two ? {handle:form.handle.value,wants:wants()} : {});
+    const ok=response.ok && (await response.json()).ok;
+    if (two) complete(ok ? thanks() : thanks()+' Your answers didn’t save, but your sign-up did.');
+    else if (response.status===400) invalidEmail();
+    else if (!ok) error.textContent='We couldn’t save your details. Please try again in a minute.';
+    else {
+      saved=form.email.value;
+      step(2);
+      form.querySelector('h2.later').focus({preventScroll:true});
+    }
   } catch {
-    error.textContent='We couldn’t reach the waitlist. Your answers are still here. Please try again.';
+    if (two) complete(thanks()+' Your answers didn’t save, but your sign-up did.');
+    else error.textContent='We couldn’t reach the waitlist. Your email is still here. Please try again.';
   } finally {
     button.disabled=false;
     form.removeAttribute('aria-busy');
   }
 });
+form.querySelector('.skip-answers').addEventListener('click',()=>complete(thanks()));
 done.querySelector('.retry').addEventListener('click',()=>{
   done.hidden=true;
   form.hidden=false;
+  saved='';
+  step(1);
   if(other) other.hidden=true;
   form.email.focus();
 });

@@ -117,3 +117,10 @@ main>section.enroll{padding:var(--header) 0 0;position:relative;isolation:isolat
  .panel .lp-form .choices [type=radio]{appearance:none;border:1.5px solid #878a82;border-radius:50%;background:transparent;transition:border-color .15s}
  .panel .lp-form .choices [type=radio]:checked{border-color:#a15af3;background:radial-gradient(circle,#a15af3 0 4px,transparent 4.5px)}
 }
+
+/* Email first; the optional answers come after the sign-up is saved. */
+body .lp-form[data-step="1"] .later,body .lp-form[data-step="2"] .first{display:none!important}
+body .lp-form h2.later:focus{outline:none}
+body .lp-form .step-two{display:grid;gap:4px}
+body .lp-form .step-two .skip-answers{background:none;border:0;box-shadow:none;color:inherit;opacity:.78;text-decoration:underline;text-underline-offset:4px;min-height:44px;margin-top:0;font-weight:440;font-size:15px;cursor:pointer}
+body .lp-form .step-two .skip-answers:hover{opacity:1}

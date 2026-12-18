@@ -17,11 +17,11 @@
 <meta name="description" content="Register your interest in providing GPUs to Dragon 2.">
 
 <link rel="stylesheet" href="../assets/home/home.css?v=p31">
-<link rel="stylesheet" href="../assets/home/waitlist.css?v=p30">
+<link rel="stylesheet" href="../assets/home/waitlist.css?v=p39">
 <link rel="icon" href="../assets/home/mark.svg?v=p26" type="image/svg+xml">
 <meta name="theme-color" content="#f8f7f3">
 <link rel="stylesheet" href="../assets/home/high.css?v=p32">
-<link rel="stylesheet" href="../assets/home/type.css?v=p32">
+<link rel="stylesheet" href="../assets/home/type.css?v=p42">
 </head>
 <body id="top" data-form="node">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M12.5 11.5a5 5 0 1 1 1 1L11 15v3H8v3H3v-4zM17 7h.1"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol></svg>
@@ -46,15 +46,18 @@
        <a class="plain why-link" href="../blog/built-for-this-moment/">Why we’re building it <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
      </div>
      <div class="panel">
-       <form method="dialog" id="signup" class="lp-form" novalidate>
-   <h2>Register interest</h2>
-   <p>We’ll email you when provider slots open.</p>
-   <label>Email<input name="email" aria-describedby="lperr" maxlength="254" type="email" autocomplete="email" required placeholder="you@company.com"><svg class="glyph g-mail" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M3 7h30v22H3zM3 7l15 13L33 7M3 29l11-12m8 0 11 12"/></svg></label>
-   <label>X handle <span>optional</span><input name="handle" maxlength="50" type="text" autocomplete="off" placeholder="@name"><svg class="glyph g-handle" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="6"/><path d="M24 13v9c0 7 9 3 8-6A14 14 0 1 0 22 31"/></svg></label>
-   <label>Which GPUs do you have? <span>optional</span><input name="wants" placeholder="Type and number" maxlength="500" type="text" autocomplete="off"><svg class="glyph g-processor" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 8h20v20H8zM12 3v5m6-5v5m6-5v5M12 28v5m6-5v5m6-5v5M3 12h5m-5 6h5m-5 6h5m20-12h5m-5 6h5m-5 6h5"/><path class="spark" d="M14 14h8v8h-8z"/></svg></label>
+       <form method="dialog" id="signup" class="lp-form" novalidate data-step="1">
+   <h2 class="first">Register interest</h2>
+   <p class="first">We’ll email you when provider slots open.</p>
+   <h2 class="later" tabindex="-1">You’re on the list</h2>
+   <p class="later">Two optional questions help us plan provider slots. You can skip them.</p>
+   <label class="first">Email<input name="email" aria-describedby="lperr" maxlength="254" type="email" autocomplete="email" required placeholder="you@company.com"><svg class="glyph g-mail" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M3 7h30v22H3zM3 7l15 13L33 7M3 29l11-12m8 0 11 12"/></svg></label>
+   <label class="later">X handle <span>optional</span><input name="handle" maxlength="50" type="text" autocomplete="off" placeholder="@name"><svg class="glyph g-handle" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="6"/><path d="M24 13v9c0 7 9 3 8-6A14 14 0 1 0 22 31"/></svg></label>
+   <label class="later">Which GPUs do you have? <span>optional</span><input name="wants" placeholder="Type and number" maxlength="500" type="text" autocomplete="off"><svg class="glyph g-processor" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 8h20v20H8zM12 3v5m6-5v5m6-5v5M12 28v5m6-5v5m6-5v5M3 12h5m-5 6h5m-5 6h5m20-12h5m-5 6h5m-5 6h5"/><path class="spark" d="M14 14h8v8h-8z"/></svg></label>
    <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
    <p class="err" id="lperr" role="alert"></p>
-   <button class="cta btn violet" type="submit">Register interest <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></button>
+   <button class="cta btn violet first" type="submit">Register interest <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></button>
+   <div class="later step-two"><button class="cta btn violet" type="submit">Send answers</button><button class="skip-answers" type="button">Skip</button></div>
    <p class="small" id="lpprivacy">If you give your X handle, or came from a link we sent you on X, we connect your sign-up to your public X profile and activity on our posts. See our <a href="https://www.cere.network/privacy-policy">privacy policy</a>.</p>
 
   </form>
@@ -118,7 +121,7 @@
   <div class="foot-plate"><small>© 2026 Cere Network</small><a href="https://www.cere.network/privacy-policy" target="_blank" rel="noopener">Privacy<svg class="glyph g-explore" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M7 29 29 7M11 7h18v18"/></svg></a><a class="to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
  </div>
 </div></footer>
-<script src="../assets/home/waitlist.js?v=p29"></script>
+<script src="../assets/home/waitlist.js?v=p39"></script>
 <script src="../assets/home/high.js?v=p32"></script>
 </body>
 </html>

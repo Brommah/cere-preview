@@ -19,6 +19,12 @@
     for (const li of lines) li.classList.toggle('in', +li.dataset.t <= sec);
     const last = lines.filter(li => li.classList.contains('in')).pop();
     lines.forEach(li => li.classList.toggle('now', li === last && sec < TOTAL));
+    // On a phone the log shows four lines; keep the newest one in view.
+    const log = lines[0].parentElement;
+    if (last && log.scrollHeight > log.clientHeight + 2) {
+      const gap = last.getBoundingClientRect().bottom - log.getBoundingClientRect().bottom + 8;
+      if (Math.abs(gap) > 1) log.scrollTop += gap;
+    }
     card.classList.toggle('settled', sec >= TOTAL);
   }
 

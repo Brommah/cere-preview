@@ -126,3 +126,32 @@ body#top :is(.ink,.cluster-card,.network-footer,.panel,.showcase-soon){--signal:
 .run-proof .answer summary:after{content:"+";margin-left:8px;color:#9d94ab}
 .run-proof .answer[open] summary:after{content:"–"}
 .opening .chapter .run-proof .replay .answer p{grid-area:auto;text-align:left;padding:10px 12px;margin:4px 0 0;border-left:2px solid #9d5cf5;background:#121116;font:400 13px/1.55 Geist,sans-serif;color:#d9d3e3}
+
+/* Developers card, compact: small ring with the time, caption beside it, log, then billing in one row. */
+#top.opening .chapter .run-proof{overflow:visible;height:auto;min-height:max-content;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;column-gap:clamp(14px,1.6vw,22px);row-gap:16px;align-content:start;align-items:center;padding:clamp(18px,2vw,28px)}
+#top.opening .chapter .run-proof .meter{grid-area:1/1;width:clamp(92px,8vw,112px);height:clamp(92px,8vw,112px);aspect-ratio:1;max-width:none;transform:none}
+#top.opening .chapter .run-proof strong.clock{grid-area:1/1;justify-self:center;align-self:center;font-size:clamp(21px,1.75vw,26px);letter-spacing:-.04em;transform:none;line-height:1}
+#top.opening .chapter .run-proof>span{display:none}
+#top.opening .chapter .run-proof>div:first-of-type>p{grid-area:1/2;text-align:left;padding:0;margin:0;font-size:clamp(13px,1vw,15px);line-height:1.45}
+#top.opening .chapter .run-proof .replay{grid-area:2/1/3/3;margin:0}
+#top.opening .chapter .run-proof dl{grid-area:3/1/4/3;align-self:end;display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px;margin:0}
+#top.opening .chapter .run-proof dl>div{border-top:1px solid #ffffff1a;padding:10px 0 0;display:grid;gap:3px}
+#top.opening .chapter .run-proof dt{font-size:12px;color:#a9a3b5}
+#top.opening .chapter .run-proof dd{font-size:13px;margin:0}
+#top.opening .chapter .run-proof .log li{white-space:nowrap}
+@media(max-width:700px){
+ #top.opening .chapter .run-proof .log{max-height:calc(4 * 1.5em + 6px + 16px);overflow-y:auto;overscroll-behavior:contain}
+ #top.opening .chapter .run-proof dl{grid-template-columns:1fr 1fr}
+ #top.opening .chapter .run-proof dl>div:last-child{grid-column:1/3}
+}
+
+/* One dark system on the home page: sections, cards, wells, labels. */
+body#top #protocol{background-color:var(--ink-section)}
+body#top #join{background-color:var(--ink-section)}
+body#top #settlement{background-color:var(--ink-card);box-shadow:0 0 0 1440px var(--ink-card)}
+body#top .deck{background:var(--ink-card);border-radius:var(--ink-radius);box-shadow:inset 0 0 0 1px var(--ink-line),0 10px 24px #15121c14}
+#top.opening .chapter .run-proof,body#top .route-race{background:var(--ink-glow),var(--ink-card);border-radius:var(--ink-radius);box-shadow:inset 0 0 0 1px var(--ink-line)}
+body#top .run-proof .log,#top.opening .chapter .run-proof .replay .answer p{background:var(--ink-well);border-radius:4px;box-shadow:inset 0 0 0 1px var(--ink-line)}
+body#top .route-race .chip{background:var(--ink-well);border-radius:4px}
+body#top .route-race .chip.win{background:#2c1a48}
+body#top .route-race figcaption,body#top .run-proof .replay .task b,body#top .run-proof .replay-bar small,#top.opening .chapter .run-proof dt{font:400 12px/1.4 var(--mono,ui-monospace,monospace);letter-spacing:.01em;color:var(--ink-muted)}
