@@ -12,79 +12,34 @@ const inView=new IntersectionObserver(entries=>{
  }
 },{threshold:.08});
 pieces.forEach(el=>inView.observe(el));
-const sculpture=one('.sculpture');
-if(sculpture){
- // A three-dimensional series of twisted rounded sections follows the open C.
- const ctx=sculpture.getContext('2d');
- const sin=Math.sin,cos=Math.cos,PI=Math.PI;
- let frame=0,t=0,last=0,visible=false,position=.5;
- const points=Array.from({length:48},(_,i)=>{
-   const a=2*PI*i/48,round=n=>Math.sign(n)*Math.pow(Math.abs(n),.54);
-   return [round(cos(a)),round(sin(a))];
- });
- function draw(){
-   if(!sculpture.width)return;
-   const scale=sculpture.width/600;
-   ctx.setTransform(scale,0,0,scale,scale*305,scale*302);
-   ctx.clearRect(-306,-303,605,606);
-   const roll=-.28+.17*sin(t*.4)-.37*(position-.5),pan=-.38+.19*cos(t*.5);
-   const pitch=.09*sin(t*.4)+.44*(position-.5),sp=sin(pitch),cp=cos(pitch);
-   const cr=cos(roll),sr=sin(roll),cy=cos(pan),sy=sin(pan);
-   let sheets=[];
-   for(let i=0;i<148;i++){
-     const a=.65+i*(2*PI-1.30)/147,ca=cos(a),sa=sin(a);
-     const z0=28*sin(2*a+t*.44),r=177+7*sin(3*a-t*.25);
-     const angle=a*1.35+t*.26+position*.95,cs=cos(angle),sn=sin(angle);
-     const size=54+8*sin(a*3+1+t*.52);
-     const path=new Path2D();
-     for(const [u,v] of points){
-       const radius=r+size*(u*cs-v*sn),z=z0+size*(u*sn+v*cs);
-       const x=radius*ca,y=radius*sa;
-       const xx=cy*x+sy*z,zz=cy*z-sy*x,yy=y*cr-zz*sr;
-       const zoom=1050/(1050-(zz*cr+y*sr));
-       path.lineTo((xx*cp-yy*sp)*zoom,(yy*cp+xx*sp)*zoom);
-     }
-     path.closePath();
-     const depth=(z0*cy-sy*r*ca)*cr+sr*r*sa;
-     sheets.push({depth,path,i,a});
-   }
-   sheets.sort((a,b)=>a.depth-b.depth);
-   for(const {path,depth,i,a} of sheets){
-     const glow=.5+.5*sin(a*4+t*.84);
-     const shine=Math.pow(.5+.5*sin(2*a-t*1.5),12);
-     const light=limit(.53+depth/510+.13*glow+.2*shine,.28,1);
-     const cap=i===0||i===147;
-     ctx.lineWidth=cap?2.2:1.04+shine*.45;
-     ctx.fillStyle=cap?'rgba(147,93,255,.62)':'rgba(62,9,175,.22)';
-     ctx.fill(path);
-     ctx.strokeStyle='rgba('+Math.round(165+86*light)+','+Math.round(112+140*light)+',255,'+(cap?.98:light)+')';
-     ctx.stroke(path);
-   }
- }
- function resize(){
-   const w=Math.min(1450,Math.round(sculpture.clientWidth*Math.min(devicePixelRatio,2)));
-   if(sculpture.width!==w||sculpture.height!==w)sculpture.width=sculpture.height=w;
-   draw();
- }
- function tick(now){
-   if(now-last>32){
-     t+=Math.min(now-last,66)/1600;last=now;
-     const bounds=sculpture.getBoundingClientRect();
-     position=limit((innerHeight-bounds.top)/(innerHeight+bounds.height),0,1);
-     draw();
-   }
-   frame=requestAnimationFrame(tick);
- }
- function sync(){
-   cancelAnimationFrame(frame);
-   if(!document.hidden&&!reduced.matches&&visible)frame=requestAnimationFrame(tick);
-   else draw();
- }
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(sculpture);
- new ResizeObserver(resize).observe(sculpture);
- document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
- resize();
+// Load the extra exposures only near the section and when motion is enabled.
+const field = one('.module-field');
+if (field) {
+  const base = field.querySelector('img');
+  let near = false, started = false;
+  function illuminate(){
+    if (started || !near || reduced.matches || navigator.connection?.saveData) return;
+    started = true;
+    const layers = [1,2].map(n=>{
+      const img = new Image();
+      img.alt = '';
+      img.sizes = base.sizes;
+      img.srcset = base.srcset.replaceAll('field-0', 'field-'+n);
+      img.src = base.src.replace('field-0', 'field-'+n);
+      return img;
+    });
+    Promise.all(layers.map(img=>img.decode())).then(()=>{
+      if (!reduced.matches) field.append(...layers);
+      else started = false;
+    }).catch(()=>{ /* The static render remains visible. */ });
+  }
+  new IntersectionObserver(([entry])=>{
+    near = entry.isIntersecting;
+    illuminate();
+  },{rootMargin:'500px 0px'}).observe(field);
+  reduced.addEventListener('change',illuminate);
 }
+
 const summon=one('.summon');
 if(summon){
  let scheduled=false,active=false;

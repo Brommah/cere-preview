@@ -242,7 +242,6 @@ body .btn:hover svg{transform:translate(2px,-2px)}
 .opening .ownership .wrap{position:relative}
 .opening .ownership .wrap h2{color:#fff;max-width:56%;font-size:clamp(40px,4.12vw,76px);font-weight:510;line-height:1.03;letter-spacing:-.054em;text-wrap:pretty}
 .opening .ownership .wrap .own-lede{max-width:50%;font-size:clamp(18px,1.36vw,22px);color:#f6eeff}
-.sculpture{display:block;position:absolute;right:-6%;top:-9%;width:52%;height:auto;aspect-ratio:1;pointer-events:none;z-index:-1}
 .opening .ownership .sandbox-design{margin-top:clamp(80px,8vw,160px)}
 .opening .ownership .sandbox-design .label{font-size:18px;letter-spacing:-.018em}
 .opening .ownership .sandbox-design ul{gap:0;border-block:1px solid #ffffff50}
@@ -273,7 +272,6 @@ body.opening #join:before{content:none}
  .opening .developers .chapter{column-gap:5%}
  .opening .chapter .meter{width:80%}
  .opening .ownership .wrap h2{max-width:60%;font-size:4.7vw}
- .sculpture{top:0;width:52%}
 }
 @media(max-width:900px){
  .opening .developers .chapter,.opening #protocol .region-grid,.protocol-opening{display:block}
@@ -294,7 +292,6 @@ body.opening #join:before{content:none}
  .opening .ownership .wrap h2{max-width:64%}
  .opening .ownership .wrap .own-lede{max-width:60%}
  .opening .ownership .sandbox-design{margin-top:42px}
- .sculpture{top:2%;right:-10%}
  .opening #latest .posts a:before{width:100%;background-size:cover}
  .opening #latest .posts a:hover:before{background-size:cover}
 }
@@ -316,7 +313,6 @@ body.opening #join:before{content:none}
  .opening .chapter .dev-links .soon-link{font-size:14px;gap:7px}
  .opening .ownership .wrap h2,.opening .ownership .wrap .own-lede{max-width:100%}
  .opening .ownership .wrap .own-lede{font-size:17px}
- .sculpture{width:min(100%,390px);margin:12px auto;position:relative;inset:auto}
  .opening .ownership .sandbox-design{margin-top:12px}
  body.opening #join{padding:70px 0 0;display:flex;flex-direction:column-reverse}
  .summon{width:132%;margin:12px -16% 0;position:relative;inset:auto;translate:none;aspect-ratio:1.4}
